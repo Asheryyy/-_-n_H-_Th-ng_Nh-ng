@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Tưới Cây Thông Minh</title>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,400;0,700;1,400&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet"/>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --green-dark: #1a3a2a;
+      --green-mid: #2d5a3d;
+      --green-accent: #4caf73;
+      --green-light: #a8d5b5;
+      --cream: #f5f0e8;
+      --text-dark: #1a1a1a;
+      --text-muted: #5a6a60;
+    }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: var(--cream);
+      color: var(--text-dark);
+      min-height: 100vh;
+    }
+
+    /* HERO */
+    .hero {
+      background: var(--green-dark);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 60px 24px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero::before {
+      content: '';
+      position: absolute;
+      top: -100px; right: -100px;
+      width: 500px; height: 500px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(76,175,115,0.15) 0%, transparent 70%);
+    }
+
+    .hero::after {
+      content: '';
+      position: absolute;
+      bottom: -80px; left: -80px;
+      width: 400px; height: 400px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(76,175,115,0.1) 0%, transparent 70%);
+    }
+
+    .hero-card {
+      background: var(--green-mid);
+      border-radius: 28px;
+      padding: 56px 52px;
+      max-width: 640px;
+      width: 100%;
+      position: relative;
+      z-index: 1;
+      box-shadow: 0 32px 80px rgba(0,0,0,0.4);
+    }
+
+    .badge {
+      display: inline-block;
+      background: rgba(76,175,115,0.25);
+      color: var(--green-accent);
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      padding: 6px 14px;
+      border-radius: 20px;
+      margin-bottom: 28px;
+      border: 1px solid rgba(76,175,115,0.3);
+    }
+
+    .leaf-deco {
+      position: absolute;
+      top: 36px; right: 40px;
+      font-size: 64px;
+      opacity: 0.25;
+      transform: rotate(-20deg);
+      user-select: none;
+    }
+
+    .hero h1 {
+      font-family: 'Fraunces', serif;
+      font-size: clamp(2rem, 5vw, 3rem);
+      line-height: 1.15;
+      color: #fff;
+      margin-bottom: 20px;
+    }
+
+    .hero h1 span {
+      color: var(--green-accent);
+    }
+
+    .hero p {
+      color: var(--green-light);
+      font-size: 1rem;
+      line-height: 1.7;
+      margin-bottom: 36px;
+      opacity: 0.9;
+    }
+
+    .btn-download {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background: var(--green-accent);
+      color: #fff;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 1rem;
+      font-weight: 600;
+      padding: 16px 32px;
+      border-radius: 50px;
+      text-decoration: none;
+      transition: all 0.25s ease;
+      box-shadow: 0 8px 24px rgba(76,175,115,0.4);
+    }
+
+    .btn-download:hover {
+      background: #5cc484;
+      transform: translateY(-2px);
+      box-shadow: 0 12px 32px rgba(76,175,115,0.5);
+    }
+
+    .btn-download svg {
+      width: 20px; height: 20px;
+    }
+
+    .meta {
+      margin-top: 16px;
+      color: rgba(168,213,181,0.6);
+      font-size: 0.8rem;
+    }
+
+    /* FEATURES */
+    .features {
+      padding: 80px 24px;
+      max-width: 900px;
+      margin: 0 auto;
+    }
+
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 20px;
+    }
+
+    .feature-card {
+      background: #fff;
+      border-radius: 20px;
+      padding: 28px 24px;
+      border: 1px solid rgba(0,0,0,0.06);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .feature-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 12px 32px rgba(0,0,0,0.08);
+    }
+
+    .feature-icon {
+      font-size: 32px;
+      margin-bottom: 14px;
+    }
+
+    .feature-card h3 {
+      font-size: 0.95rem;
+      font-weight: 600;
+      margin-bottom: 8px;
+      color: var(--text-dark);
+    }
+
+    .feature-card p {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      line-height: 1.6;
+    }
+
+    /* INSTALL GUIDE */
+    .guide {
+      background: #fff;
+      max-width: 900px;
+      margin: 0 auto 80px;
+      border-radius: 24px;
+      padding: 40px 40px;
+      border: 1px solid rgba(0,0,0,0.06);
+    }
+
+    .guide-label {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--green-accent);
+      margin-bottom: 24px;
+    }
+
+    .steps {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .step {
+      display: flex;
+      align-items: flex-start;
+      gap: 16px;
+    }
+
+    .step-num {
+      min-width: 32px;
+      height: 32px;
+      background: var(--green-dark);
+      color: var(--green-accent);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.85rem;
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+
+    .step p {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      line-height: 1.6;
+      padding-top: 5px;
+    }
+
+    .step p strong {
+      color: var(--text-dark);
+    }
+
+    /* FOOTER */
+    footer {
+      text-align: center;
+      padding: 32px;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    /* ANIMATIONS */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(24px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .hero-card { animation: fadeUp 0.6s ease both; }
+    .feature-card:nth-child(1) { animation: fadeUp 0.5s 0.1s ease both; }
+    .feature-card:nth-child(2) { animation: fadeUp 0.5s 0.2s ease both; }
+    .feature-card:nth-child(3) { animation: fadeUp 0.5s 0.3s ease both; }
+    .feature-card:nth-child(4) { animation: fadeUp 0.5s 0.4s ease both; }
+
+    @media (max-width: 600px) {
+      .hero-card { padding: 36px 28px; }
+      .guide { padding: 28px 24px; margin: 0 16px 60px; }
+      .features { padding: 60px 16px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-card">
+      <div class="leaf-deco">🌿</div>
+      <div class="badge">Android App</div>
+      <h1>Tưới cây <span>thông minh</span><br/>mọi lúc mọi nơi</h1>
+      <p>Quản lý lịch tưới, theo dõi độ ẩm và chăm sóc cây xanh của bạn chỉ với vài thao tác đơn giản.</p>
+      <a class="btn-download" href="https://storagtuoicay.blob.core.windows.net/downloads/app-debug.apk" download>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+          <polyline points="7 10 12 15 17 10"/>
+          <line x1="12" y1="15" x2="12" y2="3"/>
+        </svg>
+        Tải về (.apk)
+      </a>
+      <p class="meta">Yêu cầu Android 8.0 trở lên · Miễn phí hoàn toàn</p>
+    </div>
+  </section>
+
+  <!-- FEATURES -->
+  <section class="features">
+    <div class="features-grid">
+      <div class="feature-card">
+        <div class="feature-icon">💧</div>
+        <h3>Lịch tưới tự động</h3>
+        <p>Đặt lịch tưới cho từng loại cây theo ngày và giờ.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">🌡️</div>
+        <h3>Theo dõi độ ẩm</h3>
+        <p>Cảnh báo khi đất khô, nhắc nhở kịp thời.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">🌱</div>
+        <h3>Quản lý nhiều cây</h3>
+        <p>Thêm và phân loại nhiều loại cây khác nhau.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">📊</div>
+        <h3>Thống kê chăm sóc</h3>
+        <p>Xem lịch sử tưới và tình trạng cây theo tuần.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- INSTALL GUIDE -->
+  <div class="guide">
+    <div class="guide-label">Hướng dẫn cài đặt</div>
+    <div class="steps">
+      <div class="step">
+        <div class="step-num">1</div>
+        <p>Nhấn <strong>Tải về (.apk)</strong> để tải file cài đặt về máy.</p>
+      </div>
+      <div class="step">
+        <div class="step-num">2</div>
+        <p>Vào <strong>Cài đặt → Bảo mật</strong> → bật "Cho phép cài từ nguồn không xác định".</p>
+      </div>
+      <div class="step">
+        <div class="step-num">3</div>
+        <p>Mở file .apk vừa tải và nhấn <strong>Cài đặt</strong>.</p>
+      </div>
+      <div class="step">
+        <div class="step-num">4</div>
+        <p>Mở app và bắt đầu chăm sóc cây xanh của bạn! 🌿</p>
+      </div>
+    </div>
+  </div>
+
+  <footer>Không quảng cáo · Dữ liệu lưu trên thiết bị của bạn</footer>
+
+</body>
+</html>
