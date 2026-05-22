@@ -78,6 +78,7 @@ class MainActivity : AppCompatActivity() {
         setupChart()
         loadWeatherHistory() // ← Load lịch sử khi mở app
         fetchWeatherAndUpdateChart() // ← Fetch nhiệt độ mới nhất
+        startPumpStatusPolling()
 
         btnWater.setOnClickListener {
             val status = if (!isPumping) 1 else 0
@@ -477,6 +478,53 @@ class MainActivity : AppCompatActivity() {
             }
             axisRight.isEnabled = false
         }
+    }
+    // Thêm vào MainActivity.kt
+    private fun startPumpStatusPolling() {
+        val handler = android.os.Handler(mainLooper)
+        val runnable = object : Runnable {
+            override fun run() {
+                checkPumpStatus()
+                handler.postDelayed(this, 5000) // 5 giây check 1 lần
+            }
+        }
+        handler.post(runnable)
+    }
+
+    private fun checkPumpStatus() {
+        val url = "${Config.BASE_URL}api/Pump/Status"
+        val request = Request.Builder()
+            .url(url)
+            .get()
+            .build()
+
+        client.newCall(request).enqueue(object : Callback {
+            override fun onFailure(call: Call, e: IOException) {}
+            override fun onResponse(call: Call, response: Response) {
+                val data = response.body?.string() ?: return
+                if (response.isSuccessful) {
+                    val json = JSONObject(data)
+                    val isOn = json.optBoolean("pumpOnOrOff", false)
+                    val isManual = json.optBoolean("isManualMode", false)
+
+                    runOnUiThread {
+                        if (!isManual) {
+                            // Reset về chế độ tự động
+                            isPumping = false
+                            btnWater.text = "🚿 BẬT TƯỚI CÂY"
+                            txtData.text = "🤖 [TỰ ĐỘNG]\n💧 Đang chờ dữ liệu..."
+                        } else {
+                            isPumping = isOn
+                            btnWater.text = if (isOn) "🛑 TẮT TƯỚI CÂY" else "🚿 BẬT TƯỚI CÂY"
+                            txtData.text = if (isOn)
+                                "🖐️ [THỦ CÔNG]\n💧 Máy bơm đang BẬT"
+                            else
+                                "🖐️ [THỦ CÔNG]\n💧 Máy bơm đang TẮT"
+                        }
+                    }
+                }
+            }
+        })
     }
 
     // Đóng kết nối khi tắt App cho sạch máy
